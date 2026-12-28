@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: redliner-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-redliner}
+      POSTGRES_USER: ${POSTGRES_USER:-redliner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-redliner_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - redliner_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-redliner} -d ${POSTGRES_DB:-redliner}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    profiles: ["full"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: redliner-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-mock}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-redliner}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-redliner}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-redliner_dev_password}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-change-this-dev-secret-key-at-least-32-bytes-long!}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      APP_STORAGE_ROOT: /data/uploads
+      APP_DEMO_SEED_ENABLED: ${APP_DEMO_SEED_ENABLED:-true}
+      SPRING_AI_GOOGLE_GENAI_API_KEY: ${GEMINI_API_KEY:-}
+      SPRING_AI_OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SPRING_AI_OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    ports:
+      - "8080:8080"
+    volumes:
+      - redliner_uploads:/data/uploads
+
+  frontend:
+    profiles: ["full"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: redliner-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  redliner_pgdata:
+  redliner_uploads:
