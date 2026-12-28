@@ -1,0 +1,15 @@
+SAAS DATA PROCESSING & SUBSCRIPTION AGREEMENT (v1)
+
+1. Scope of Services: Provider grants Customer a non-exclusive right to access the CloudOps analytics platform for Customer's internal business operations during the subscription term.
+
+2. Subscription Fees: Customer shall pay an annual subscription fee of $12,000 invoiced annually in advance, payable within 30 days of invoice date.
+
+3. Service Level Agreement: Provider guarantees 99.9% monthly uptime availability excluding scheduled maintenance windows. Service credits apply if availability falls below the commitment.
+
+4. Renewal and Cancellation: The subscription renews annually unless Customer submits written cancellation notice at least 15 days before the end of the current term.
+
+5. Data Privacy and Ownership: Customer retains all ownership of Customer Data. Provider processes personal data strictly on Customer's documented instructions and shall not sell or share personal data with unauthorized third parties.
+
+6. Limitation of Liability: Except for confidentiality breaches, each party's total aggregate liability is capped at 12 months of fees paid under this agreement.
+
+7. Confidentiality: Each party agrees to protect the other party's non-public business and technical information using reasonable care for three years following termination.
